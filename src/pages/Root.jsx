@@ -5,13 +5,12 @@ export default function Root() {
     <div>
 
 <Typography 
-border="4px solid red" 
-// sx={{marginTop:"40px"}}
-// sx={{mt:"40px"}}
-// mt="40px"
-//1= 8px
+// color="common.black"
+// color="primary.main"
+color="secondary.main"
+
 mt={5}
- className="title" 
+
  variant="h4">
   hiiiiiiiiiiiiiiiiiiiiiiiiiii
   </Typography>
