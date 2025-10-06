@@ -1,23 +1,29 @@
 import { Outlet } from 'react-router-dom'
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button'
-import DeleteIcon from '@mui/icons-material/Delete';
+import * as React from 'react';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import {Typography, Link} from '@mui/material';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 export default function Root() {
   return (
     <div>
+<Box sx={{ flexGrow: 1 }}>
+      <AppBar position="static">
+        <Toolbar>
+    
+          <Link href="/" 
+          underline="none"
+          color="inherit" 
+          sx={{flexGrow:1}}>
+            My expenses</Link>
 
-
-<Button endIcon={<DeleteIcon/>}
-sx={{mr:"auto",ml:"auto", display:"flex"}}
- variant="contained" 
- color="primary">
-  Click here</Button>
-  <IconButton color="info" size="small">
-    <MenuIcon fontSize="inherit"/>
-  </IconButton>
-      <Outlet/>
+          <Button color="inherit">Login</Button>
+        </Toolbar>
+      </AppBar>
+    </Box>
     </div>
   )
 }
