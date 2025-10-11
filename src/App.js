@@ -22,7 +22,11 @@ const router = createBrowserRouter(
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
-    primary:{main: teal[500], light: teal[300]}
+    // @ts-ignore
+    malak:{
+main: '#FF5733',
+
+    }
   },
 });
 function App() {
