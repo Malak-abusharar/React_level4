@@ -1,7 +1,9 @@
-import { Box, IconButton, Paper, Typography } from "@mui/material";
+import { Box, IconButton, Paper, Typography, useTheme } from "@mui/material";
 import "./Home.css";
 import CloseIcon from "@mui/icons-material/Close";
 export default function Home() {
+  const themeee = useTheme()
+  // console.log(themeee)
   return (
     <Box>
       <Paper
@@ -28,7 +30,9 @@ export default function Home() {
           <CloseIcon sx={{fontSize:"20px"}}/>
         </IconButton>
       </Paper>
-          
+          <Typography color={themeee.palette.
+// @ts-ignore
+          favColor.main} mt={15} variant="h5">haya</Typography>
     </Box>
   );
 }
