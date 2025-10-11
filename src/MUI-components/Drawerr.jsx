@@ -16,10 +16,12 @@ import CreateIcon from "@mui/icons-material/Create";
 import Person2Icon from "@mui/icons-material/Person2";
 import DisplaySettingsIcon from "@mui/icons-material/DisplaySettings";
 import LogoutIcon from "@mui/icons-material/Logout";
-import { useNavigate } from "react-router";
-import { Brightness4, Brightness7, Palette } from "@mui/icons-material";
+import { useLocation, useNavigate } from "react-router";
+import { Brightness4, Brightness7 } from "@mui/icons-material";
 
 export default function Drawerr({ drawerWidth, setmyMode }) {
+  const currentLocation = useLocation();
+  // console.log(aaa.pathname)
   let navigate = useNavigate();
   const theme = useTheme();
   return (
@@ -35,7 +37,6 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
       variant="permanent"
       anchor="left"
     >
-
       <List>
         <ListItem
           sx={{ display: "flex", justifyContent: "center", mb: "14px" }}
@@ -43,7 +44,10 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
         >
           <IconButton
             onClick={() => {
-              localStorage.setItem("currentMode",theme.palette.mode === "dark"? "light": "dark")
+              localStorage.setItem(
+                "currentMode",
+                theme.palette.mode === "dark" ? "light" : "dark"
+              );
               setmyMode(theme.palette.mode === "light" ? "dark" : "light");
             }}
             color="inherit"
@@ -56,7 +60,14 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
           </IconButton>
         </ListItem>
         <Divider />
-        <ListItem disablePadding>
+        <ListItem
+          sx={{
+            bgcolor:
+              // @ts-ignore
+              currentLocation.pathname === "/" ? theme.palette.favColor.main : null,
+          }}
+          disablePadding
+        >
           <ListItemButton
             onClick={() => {
               navigate("/");
@@ -69,7 +80,13 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
           </ListItemButton>
         </ListItem>
 
-        <ListItem disablePadding>
+        <ListItem
+          sx={{
+            // @ts-ignore
+            bgcolor: currentLocation.pathname === "/create" ? theme.palette.favColor.main : null,
+          }}
+          disablePadding
+        >
           <ListItemButton
             onClick={() => {
               navigate("/create");

@@ -6,7 +6,7 @@ import Appbar from "MUI-components/Appbar";
 import Drawerr from "MUI-components/Drawerr";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { useState } from "react";
-import { teal, cyan, deepPurple} from '@mui/material/colors';
+import { teal,grey} from '@mui/material/colors';
 import CssBaseline from "@mui/material/CssBaseline";
 const drawerWidth = 240;
 export default function Root() {
@@ -27,7 +27,7 @@ export default function Root() {
               main: "#647488",
             },
             favColor:{
-              main:deepPurple[700]
+              main:grey[300]
             },
           }
         : {
@@ -36,7 +36,7 @@ export default function Root() {
               main: teal[500],
             },
               favColor:{
-              main: cyan[700]
+              main: grey[600]
             },
           }),
     },
