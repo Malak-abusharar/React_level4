@@ -27,6 +27,10 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
   return (
     <Drawer
       sx={{
+        // display: {xs: "none", sm:"none", md:"block"},
+         [theme.breakpoints.down('md')]: {
+      backgroundColor: theme.palette.secondary.main,
+    },
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -37,7 +41,9 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
       variant="permanent"
       anchor="left"
     >
-      <List>
+      <List sx={{     [theme.breakpoints.down('md')]: {
+      backgroundColor: theme.palette.secondary.main,
+    },}}>
         <ListItem
           sx={{ display: "flex", justifyContent: "center", mb: "14px" }}
           disablePadding

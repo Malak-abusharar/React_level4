@@ -3,7 +3,10 @@ import "./Create.css";
 import { purple } from "@mui/material/colors";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 const ColorButton = styled(Button)(({ theme }) => ({
-  color: theme.palette.getContrastText(purple[500]),
+     [theme.breakpoints.down('md')]: {
+      backgroundColor: theme.palette.secondary.main,
+      width: "300px"
+    },
   // @ts-ignore
   backgroundColor: theme.palette.malak.main,
   "&:hover": {
