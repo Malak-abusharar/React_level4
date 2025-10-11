@@ -8,7 +8,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
   useTheme,
 } from "@mui/material";
 import HomeIcon from "@mui/icons-material/Home";
@@ -19,7 +18,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 
-export default function Drawerr({ drawerWidth, setmyMode }) {
+export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock }) {
   const currentLocation = useLocation();
   // console.log(aaa.pathname)
   let navigate = useNavigate();
@@ -27,10 +26,7 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
   return (
     <Drawer
       sx={{
-        // display: {xs: "none", sm:"none", md:"block"},
-         [theme.breakpoints.down('md')]: {
-      backgroundColor: theme.palette.secondary.main,
-    },
+        display: {xs: noneOrBlock, sm:"block", md:"block"},
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -41,9 +37,7 @@ export default function Drawerr({ drawerWidth, setmyMode }) {
       variant="permanent"
       anchor="left"
     >
-      <List sx={{     [theme.breakpoints.down('md')]: {
-      backgroundColor: theme.palette.secondary.main,
-    },}}>
+      <List>
         <ListItem
           sx={{ display: "flex", justifyContent: "center", mb: "14px" }}
           disablePadding

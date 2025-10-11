@@ -1,12 +1,7 @@
 import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
 import "./Create.css";
-import { purple } from "@mui/material/colors";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 const ColorButton = styled(Button)(({ theme }) => ({
-     [theme.breakpoints.down('md')]: {
-      backgroundColor: theme.palette.secondary.main,
-      width: "300px"
-    },
   // @ts-ignore
   backgroundColor: theme.palette.malak.main,
   "&:hover": {

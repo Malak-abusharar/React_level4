@@ -41,18 +41,19 @@ export default function Root() {
           }),
     },
   });
+  const [noneOrBlock, setnoneOrBlock] = useState("none");
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
       <div>
         {/* <Box sx={{ flexGrow: 1 }}> */}
-        <Appbar drawerWidth={drawerWidth} />
-        <Drawerr drawerWidth={drawerWidth} setmyMode={setmyMode} />
+        <Appbar drawerWidth={drawerWidth} setnoneOrBlock={setnoneOrBlock} />
+        <Drawerr drawerWidth={drawerWidth} setmyMode={setmyMode} noneOrBlock={noneOrBlock}/>
         {/* </Box> */}
         <Box
           component="main"
           sx={{
-            ml: `${drawerWidth}px`,
+            ml: {sm:`${drawerWidth}px`},
             display: "flex",
             justifyContent: "center",
             mt: "65px",
