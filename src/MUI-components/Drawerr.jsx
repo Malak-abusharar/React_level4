@@ -1,5 +1,4 @@
 import {
-  Button,
   Divider,
   Drawer,
   IconButton,
@@ -18,7 +17,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 
-export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock }) {
+export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock,drawerType,hideDrawer }) {
   const currentLocation = useLocation();
   // console.log(aaa.pathname)
   let navigate = useNavigate();
@@ -26,7 +25,7 @@ export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock }) {
   return (
     <Drawer
       sx={{
-        display: {xs: noneOrBlock, sm:"block", md:"block"},
+ display: {xs: noneOrBlock, sm:"block"},
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -34,8 +33,10 @@ export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock }) {
           boxSizing: "border-box",
         },
       }}
-      variant="permanent"
+      variant={drawerType}
       anchor="left"
+  open={drawerType === "temporary"} 
+  onClose={hideDrawer}
     >
       <List>
         <ListItem

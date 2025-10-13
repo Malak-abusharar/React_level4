@@ -1,15 +1,15 @@
 import { AppBar, Avatar, IconButton, Link, Toolbar, Typography } from '@mui/material'
 import React from 'react'
 import Menu from '@mui/icons-material/Menu';
-export default function Appbar({drawerWidth,setnoneOrBlock}) {
+export default function Appbar({drawerWidth,showDrawer}) {
   return (
       <AppBar sx={{ width: {sm: `calc(100% - ${drawerWidth}px)`}, ml: {xs:0 , sm: `${drawerWidth}px`} }} position="static">
           <Toolbar>
             <IconButton onClick={() => {
-              setnoneOrBlock("block")
+        showDrawer()
             }
             }
-            sx={{display:{sm:"none"}}} aria-label="">
+            sx={{mr:"10px", display:{sm:"none"}}} aria-label="">
 <Menu/>
             </IconButton>
             <Link

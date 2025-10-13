@@ -42,13 +42,24 @@ export default function Root() {
     },
   });
   const [noneOrBlock, setnoneOrBlock] = useState("none");
+    const [drawerType, setdrawerType] = useState("permanent");
+  const showDrawer = () => {
+      setdrawerType("temporary")
+              setnoneOrBlock("block")
+}
+const hideDrawer = (params) => {
+      setdrawerType("permanent")
+
+        setnoneOrBlock("none")
+}
+
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
       <div>
         {/* <Box sx={{ flexGrow: 1 }}> */}
-        <Appbar drawerWidth={drawerWidth} setnoneOrBlock={setnoneOrBlock} />
-        <Drawerr drawerWidth={drawerWidth} setmyMode={setmyMode} noneOrBlock={noneOrBlock}/>
+        <Appbar drawerWidth={drawerWidth} showDrawer={showDrawer}/>
+        <Drawerr drawerWidth={drawerWidth} setmyMode={setmyMode} noneOrBlock={noneOrBlock} drawerType={drawerType} hideDrawer={hideDrawer}/>
         {/* </Box> */}
         <Box
           component="main"
