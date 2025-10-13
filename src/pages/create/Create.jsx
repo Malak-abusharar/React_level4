@@ -1,6 +1,7 @@
 import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
 import "./Create.css";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { useState } from "react";
 const ColorButton = styled(Button)(({ theme }) => ({
   // @ts-ignore
   backgroundColor: theme.palette.malak.main,
@@ -11,9 +12,15 @@ const ColorButton = styled(Button)(({ theme }) => ({
   },
 }));
 export default function Create() {
+  const [title, settitle] = useState("")
+    const [price, setprice] = useState(0)
   return (
     <Box sx={{ width: "360px" }} component="form">
       <TextField
+      onChange={(eo) => {
+        settitle(eo.target.value);
+      }
+      }
         fullWidth={true}
         label="Transaction Title"
         sx={{ mt: "22px", display: "block" }}
@@ -27,19 +34,32 @@ export default function Create() {
         variant="filled"
       />
       <TextField
+        onChange={(eo) => {
+        setprice(Number(eo.target.value));
+      }}
         fullWidth={true}
-        label="With normal TextField"
+        label="Amount"
         sx={{ mt: "22px", display: "block" }}
         slotProps={{
           input: {
             startAdornment: (
-              <InputAdornment position="start">ff</InputAdornment>
+              <InputAdornment position="start">$</InputAdornment>
             ),
           },
         }}
         variant="filled"
       />
-      <ColorButton sx={{mt:"20px"}}
+      <ColorButton onClick={(params) => {
+        fetch("http://localhost:3000/mydata",{
+method: 'POST',
+headers: {
+  "Content-Type": "application/json"
+},
+body: JSON.stringify({title,price})
+        })
+      }
+      }
+      sx={{mt:"20px"}}
        variant="contained">Submit<ArrowForwardIosIcon/></ColorButton>
     </Box>
   );
