@@ -17,15 +17,28 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 
-export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock,drawerType,hideDrawer }) {
+export default function Drawerr({
+  drawerWidth,
+  setmyMode,
+  noneOrBlock,
+  drawerType,
+  hideDrawer,
+}) {
   const currentLocation = useLocation();
   // console.log(aaa.pathname)
   let navigate = useNavigate();
   const theme = useTheme();
+  const myList = [
+    { text: "Home", icon: <HomeIcon />, path: "/" },
+    { text: "Create", icon: <CreateIcon />, path: "/create" },
+    { text: "Profile", icon: <Person2Icon />, path: "/profile" },
+    { text: "Settings", icon: <DisplaySettingsIcon />, path: "/settings" },
+  ];
+
   return (
     <Drawer
       sx={{
- display: {xs: noneOrBlock, sm:"block"},
+        display: { xs: noneOrBlock, sm: "block" },
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -35,8 +48,8 @@ export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock,drawerType,
       }}
       variant={drawerType}
       anchor="left"
-  open={drawerType === "temporary"} 
-  onClose={hideDrawer}
+      open={drawerType === "temporary"}
+      onClose={hideDrawer}
     >
       <List>
         <ListItem
@@ -61,60 +74,31 @@ export default function Drawerr({ drawerWidth, setmyMode,noneOrBlock,drawerType,
           </IconButton>
         </ListItem>
         <Divider />
-        <ListItem
+      { myList.map((item) => {
+          return(
+<ListItem
           sx={{
             bgcolor:
               // @ts-ignore
-              currentLocation.pathname === "/" ? theme.palette.favColor.main : null,
+              currentLocation.pathname === item.path
+                // @ts-ignore
+                ? theme.palette.favColor.main
+                : null,
           }}
           disablePadding
         >
           <ListItemButton
             onClick={() => {
-              navigate("/");
+              navigate(item.path);
             }}
           >
-            <ListItemIcon>
-              <HomeIcon />
-            </ListItemIcon>
-            <ListItemText primary="Home" />
+            <ListItemIcon>{item.icon}</ListItemIcon>
+            <ListItemText primary={item.text} />
           </ListItemButton>
         </ListItem>
-
-        <ListItem
-          sx={{
-            // @ts-ignore
-            bgcolor: currentLocation.pathname === "/create" ? theme.palette.favColor.main : null,
-          }}
-          disablePadding
-        >
-          <ListItemButton
-            onClick={() => {
-              navigate("/create");
-            }}
-          >
-            <ListItemIcon>
-              <CreateIcon />
-            </ListItemIcon>
-            <ListItemText primary="Create" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <Person2Icon />
-            </ListItemIcon>
-            <ListItemText primary="Profile" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <DisplaySettingsIcon />
-            </ListItemIcon>
-            <ListItemText primary="Settings" />
-          </ListItemButton>
-        </ListItem>
+          )
+        }
+        )}
         <ListItem disablePadding>
           <ListItemButton>
             <ListItemIcon>
