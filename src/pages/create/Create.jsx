@@ -2,6 +2,7 @@ import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
 import "./Create.css";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 const ColorButton = styled(Button)(({ theme }) => ({
   // @ts-ignore
   backgroundColor: theme.palette.malak.main,
@@ -14,6 +15,7 @@ const ColorButton = styled(Button)(({ theme }) => ({
 export default function Create() {
   const [title, settitle] = useState("")
     const [price, setprice] = useState(0)
+    const navigate = useNavigate();
   return (
     <Box sx={{ width: "360px" }} component="form">
       <TextField
@@ -56,7 +58,10 @@ headers: {
   "Content-Type": "application/json"
 },
 body: JSON.stringify({title,price})
-        })
+        }).then(() => {
+           navigate("/")
+        }
+        )
       }
       }
       sx={{mt:"20px"}}

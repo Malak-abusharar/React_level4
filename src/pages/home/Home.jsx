@@ -1,11 +1,22 @@
 import { Box, IconButton, Paper, Typography } from "@mui/material";
 import "./Home.css";
 import CloseIcon from "@mui/icons-material/Close";
+import { useEffect, useState } from "react";
 export default function Home() {
+  const [mydata, setmydata] = useState([]);
   // console.log(themeee)
+  useEffect(() => {
+  fetch("http://localhost:3000/mydata")
+  .then((response) => response.json())
+  .then((data) => setmydata(data));
+  }, [])
+  // console.log(mydata);
   return (
     <Box>
-      <Paper
+      {mydata.map((item) => {
+        return(
+  <Paper
+  key={item.id}
         sx={{
           position: "relative",
           width: "360px",
@@ -17,18 +28,22 @@ export default function Home() {
         }}
       >
         <Typography variant="h6" sx={{ ml: "16px", fontSize: "1.3em" }}>
-          Gym
+   {item.title}
         </Typography>
         <Typography variant="h6" sx={{
           mr:"33px",
           fontWeight:500,
           fontSize: "1.4em",
           opacity:"0.8",
-        }}>100$</Typography>
+        }}>{item.price}</Typography>
         <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
           <CloseIcon sx={{fontSize:"20px"}}/>
         </IconButton>
       </Paper>
+        )
+      }
+      )}
+    
       
     </Box>
   );

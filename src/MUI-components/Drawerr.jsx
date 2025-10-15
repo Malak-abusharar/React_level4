@@ -77,6 +77,7 @@ export default function Drawerr({
       { myList.map((item) => {
           return(
 <ListItem
+key={item.text}
           sx={{
             bgcolor:
               // @ts-ignore
