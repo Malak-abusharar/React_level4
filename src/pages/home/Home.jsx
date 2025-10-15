@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <Box>
       {mydata.map((item) => {
-    totalPrice += item.pricegi
+    totalPrice += item.price
         return(
   <Paper
   key={item.id}
