@@ -3,17 +3,18 @@ import "./Home.css";
 import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
 export default function Home() {
-  const [mydata, setmydata] = useState([]);
-  // console.log(themeee)
+  const [mydata, setmydata] = useState([]);  // console.log(themeee)
   useEffect(() => {
   fetch("http://localhost:3000/mydata")
   .then((response) => response.json())
   .then((data) => setmydata(data));
   }, [mydata])
   // console.log(mydata);
+  let totalPrice = 0;
   return (
     <Box>
       {mydata.map((item) => {
+    totalPrice += item.pricegi
         return(
   <Paper
   key={item.id}
@@ -48,7 +49,7 @@ export default function Home() {
         )
       }
       )}
-    
+    <Typography mt="50px" textAlign="center" variant="h5">you Spend ${totalPrice}</Typography>
       
     </Box>
   );
