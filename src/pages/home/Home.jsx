@@ -36,7 +36,12 @@ export default function Home() {
           fontSize: "1.4em",
           opacity:"0.8",
         }}>{item.price}</Typography>
-        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+        <IconButton onClick={() => {
+        fetch(`http://localhost:3000/mydata/${item.id}`, {method:"DELETE"});
+
+        }
+        }
+        sx={{ position: "absolute", top: "0", right: "0" }}>
           <CloseIcon sx={{fontSize:"20px"}}/>
         </IconButton>
       </Paper>

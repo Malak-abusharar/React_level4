@@ -17,7 +17,7 @@ export default function Create() {
     const [price, setprice] = useState(0)
     const navigate = useNavigate();
   return (
-    <Box sx={{ width: "360px" }} component="form">
+    <Box   autoComplete="off" sx={{ width: "360px" }} component="form">
       <TextField
       onChange={(eo) => {
         settitle(eo.target.value);
