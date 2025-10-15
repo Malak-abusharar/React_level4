@@ -34,13 +34,9 @@ const theme = React.useMemo(() => createTheme(getDesignToken(mode)),[mode]);
       <CssBaseline />
       <div>
         {/* <Box sx={{ flexGrow: 1 }}> */}
-        <Appbar drawerWidth={drawerWidth} showDrawer={showDrawer} />
+        <Appbar {...{drawerWidth,showDrawer}} />
         <Drawerr
-          drawerWidth={drawerWidth}
-          setmyMode={setmyMode}
-          noneOrBlock={noneOrBlock}
-          drawerType={drawerType}
-          hideDrawer={hideDrawer}
+        {...{drawerWidth,setmyMode,noneOrBlock,drawerType,hideDrawer}}
         />
         {/* </Box> */}
         <Box

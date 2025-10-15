@@ -12,15 +12,15 @@ export default function Home() {
   // console.log(mydata);
   let totalPrice = 0;
   const handleDelete = (item) => {
-                fetch(`http://localhost:3000/mydata/${item.id}`, {
-                  method: "DELETE",
-                });
-const newArr = mydata.filter((myObject)=> {
-  return myObject.id !== item.id
-})
+    fetch(`http://localhost:3000/mydata/${item.id}`, {
+      method: "DELETE",
+    });
+    const newArr = mydata.filter((myObject) => {
+      return myObject.id !== item.id;
+    });
 
-                setmydata(newArr)
-              }
+    setmydata(newArr);
+  };
   return (
     <Box>
       {mydata.map((item) => {
@@ -54,9 +54,8 @@ const newArr = mydata.filter((myObject)=> {
             </Typography>
             <IconButton
               onClick={() => {
-                handleDelete(item)
-              }
-              }
+                handleDelete(item);
+              }}
               sx={{ position: "absolute", top: "0", right: "0" }}
             >
               <CloseIcon sx={{ fontSize: "20px" }} />

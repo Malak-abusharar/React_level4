@@ -1,4 +1,5 @@
 import {
+  Box,
   Divider,
   Drawer,
   IconButton,
@@ -36,6 +37,7 @@ export default function Drawerr({
   ];
 
   return (
+    <Box component="nav">
     <Drawer
       sx={{
         display: { xs: noneOrBlock, sm: "block" },
@@ -110,5 +112,6 @@ key={item.text}
         </ListItem>
       </List>
     </Drawer>
+    </Box>
   );
 }
