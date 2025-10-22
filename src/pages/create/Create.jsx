@@ -14,7 +14,10 @@ const ColorButton = styled(Button)(({ theme }) => ({
 }));
 export default function Create() {
   const [title, settitle] = useState("");
+    const [titleError, settitleError] = useState(false);
   const [price, setprice] = useState(0);
+      const [priceError, setpriceError] = useState(false);
+
   const navigate = useNavigate();
   return (
     <Box autoComplete="off" sx={{ width: "360px" }} component="form">
@@ -33,8 +36,10 @@ export default function Create() {
           },
         }}
         variant="filled"
+          error={titleError}
       />
       <TextField
+        error={priceError}
         onChange={(eo) => {
           setprice(Number(eo.target.value));
         }}
@@ -47,10 +52,21 @@ export default function Create() {
           },
         }}
         variant="filled"
+        type="number"
       />
       <ColorButton
         onClick={(params) => {
-          fetch("http://localhost:3000/mydata", {
+          settitleError(true)
+          setpriceError(true)
+          if(title){
+              settitleError(false)
+          }
+          if(price){
+            setpriceError(false)
+          }
+        if(title.trim()){
+
+            fetch("http://localhost:3000/mydata", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -59,6 +75,7 @@ export default function Create() {
           }).then(() => {
             navigate("/");
           });
+        }
         }}
         sx={{ mt: "20px" }}
         variant="contained"
